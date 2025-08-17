@@ -1,0 +1,37 @@
+services:
+  mongo-auth:
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-auth-data:/data/db
+  
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mongo-auth
+  
+  product-service:
+    build: ./product-service
+    ports:
+      - "4001:4001"
+    depends_on:
+      - mongo-auth
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "4002:4002"
+    depends_on:
+      - mongo-auth
+
+  notification-service:
+    build: ./notification-service
+    ports:
+      - "4003:4003"
+    depends_on:
+      - mongo-auth
+volumes:
+  mongo-auth-data:

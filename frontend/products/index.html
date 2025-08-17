@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Productos - Sistema de Compras</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+    
+    .products-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      margin: 40px auto;
+      padding: 40px;
+      max-width: 1200px;
+    }
+    
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .page-title {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .back-link {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .back-link:hover {
+      color: #764ba2;
+      transform: translateX(-5px);
+    }
+    
+    .session-info {
+      background: linear-gradient(45deg, #28a745, #20c997);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .form-section {
+      background: white;
+      border: none;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+    
+    .form-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .section-title {
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 25px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+    
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .btn-submit {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      color: white;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+      color: white;
+    }
+    
+    .btn-reload {
+      background: linear-gradient(45deg, #17a2b8, #138496);
+      border: none;
+      border-radius: 25px;
+      padding: 10px 25px;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+    
+    .btn-reload:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(23, 162, 184, 0.4);
+      color: white;
+    }
+    
+    .table {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .table thead th {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 15px;
+      font-weight: 600;
+    }
+    
+    .table tbody td {
+      padding: 15px;
+      border: none;
+      border-bottom: 1px solid #e9ecef;
+      vertical-align: middle;
+    }
+    
+    .table tbody tr:hover {
+      background-color: #f8f9fa;
+    }
+    
+    .message {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-weight: 500;
+      text-align: center;
+    }
+    
+    .message.ok {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .message.err {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="products-container fade-in">
+    <div class="page-header">
+      <h1 class="page-title">
+        <i class="fas fa-boxes me-3"></i>
+        Gestión de Productos
+      </h1>
+      <a href="../index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        Volver al menú principal
+      </a>
+    </div>
+
+    <div class="session-info">
+      <i class="fas fa-user me-2"></i>
+      <strong>Sesión activa:</strong> <span id="who"></span>
+    </div>
+
+    <div class="form-section">
+      <h2 class="section-title">
+        <i class="fas fa-plus-circle"></i>
+        Crear Nuevo Producto
+      </h2>
+      <form id="formProduct">
+        <div class="row">
+          <div class="col-md-6">
+            <input name="name" class="form-control" placeholder="Nombre del producto" required/>
+          </div>
+          <div class="col-md-6">
+            <input name="price" type="number" step="0.01" class="form-control" placeholder="Precio" required/>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-8">
+            <input name="description" class="form-control" placeholder="Descripción del producto"/>
+          </div>
+          <div class="col-md-4">
+            <input name="stock" type="number" class="form-control" placeholder="Stock disponible" value="0" required/>
+          </div>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-save me-2"></i>
+            Guardar Producto
+          </button>
+        </div>
+        <div id="prodMsg"></div>
+      </form>
+    </div>
+
+    <div class="form-section">
+      <h2 class="section-title">
+        <i class="fas fa-list"></i>
+        Catálogo de Productos
+      </h2>
+      <div class="text-center">
+        <button id="btnReload" class="btn-reload">
+          <i class="fas fa-sync-alt me-2"></i>
+          Recargar Lista
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th><i class="fas fa-tag me-2"></i>Nombre</th>
+              <th><i class="fas fa-info-circle me-2"></i>Descripción</th>
+              <th><i class="fas fa-dollar-sign me-2"></i>Precio</th>
+              <th><i class="fas fa-boxes me-2"></i>Stock</th>
+            </tr>
+          </thead>
+          <tbody id="tblBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/jwt.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

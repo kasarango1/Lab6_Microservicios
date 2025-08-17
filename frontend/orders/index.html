@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Órdenes - Sistema de Compras</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+    
+    .orders-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      margin: 40px auto;
+      padding: 40px;
+      max-width: 1400px;
+    }
+    
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .page-title {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .back-link {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .back-link:hover {
+      color: #764ba2;
+      transform: translateX(-5px);
+    }
+    
+    .session-info {
+      background: linear-gradient(45deg, #28a745, #20c997);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .order-section {
+      background: white;
+      border: none;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    
+    .order-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .section-title {
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 25px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .form-control, .form-select {
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+    
+    .form-control:focus, .form-select:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 25px;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+      color: white;
+    }
+    
+    .btn-success {
+      background: linear-gradient(45deg, #28a745, #20c997);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+      color: white;
+    }
+    
+    .btn-info {
+      background: linear-gradient(45deg, #17a2b8, #138496);
+      border: none;
+      border-radius: 25px;
+      padding: 10px 25px;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+    
+    .btn-info:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(23, 162, 184, 0.4);
+      color: white;
+    }
+    
+    .table {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+    
+    .table thead th {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 15px;
+      font-weight: 600;
+    }
+    
+    .table tbody td {
+      padding: 15px;
+      border: none;
+      border-bottom: 1px solid #e9ecef;
+      vertical-align: middle;
+    }
+    
+    .table tbody tr:hover {
+      background-color: #f8f9fa;
+    }
+    
+    .total-display {
+      background: linear-gradient(45deg, #ffc107, #e0a800);
+      color: #333;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(255, 193, 7, 0.3);
+      margin: 20px 0;
+    }
+    
+    .message {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-weight: 500;
+      text-align: center;
+    }
+    
+    .message.ok {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .message.err {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: linear-gradient(45deg, #333, #555);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 9999;
+      max-width: 350px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="orders-container fade-in">
+    <div class="page-header">
+      <h1 class="page-title">
+        <i class="fas fa-shopping-bag me-3"></i>
+        Gestión de Órdenes
+      </h1>
+      <a href="../index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        Volver al menú principal
+      </a>
+    </div>
+
+    <div class="session-info">
+      <i class="fas fa-user me-2"></i>
+      <strong>Sesión activa:</strong> <span id="who"></span>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="order-section">
+          <h2 class="section-title">
+            <i class="fas fa-cart-plus"></i>
+            Crear Nueva Orden
+          </h2>
+          <div class="row">
+            <div class="col-md-8">
+              <select id="selProduct" class="form-select">
+                <option value="">Seleccionar producto...</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <input id="qty" type="number" min="1" value="1" class="form-control" placeholder="Cantidad"/>
+            </div>
+          </div>
+          <div class="text-center">
+            <button id="add" class="btn-primary">
+              <i class="fas fa-plus me-2"></i>
+              Agregar al Carrito
+            </button>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th><i class="fas fa-tag me-2"></i>Producto</th>
+                  <th><i class="fas fa-hashtag me-2"></i>Cantidad</th>
+                  <th><i class="fas fa-dollar-sign me-2"></i>Precio</th>
+                  <th><i class="fas fa-calculator me-2"></i>Subtotal</th>
+                  <th><i class="fas fa-trash me-2"></i></th>
+                </tr>
+              </thead>
+              <tbody id="cartBody">
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="total-display">
+            <i class="fas fa-calculator me-2"></i>
+            Total: $<span id="total">0.00</span>
+          </div>
+          
+          <button id="place" class="btn-success">
+            <i class="fas fa-check me-2"></i>
+            Crear Orden
+          </button>
+          <div id="orderMsg"></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="order-section">
+          <h2 class="section-title">
+            <i class="fas fa-list-alt"></i>
+            Mis Órdenes
+          </h2>
+          <div class="text-center">
+            <button id="reload" class="btn-info">
+              <i class="fas fa-sync-alt me-2"></i>
+              Recargar Órdenes
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th><i class="fas fa-calendar me-2"></i>Fecha</th>
+                  <th><i class="fas fa-boxes me-2"></i>Items</th>
+                  <th><i class="fas fa-dollar-sign me-2"></i>Total</th>
+                </tr>
+              </thead>
+              <tbody id="ordersBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/jwt.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

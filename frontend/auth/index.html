@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Autenticación - Sistema de Compras</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+    
+    .auth-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      margin: 40px auto;
+      padding: 40px;
+      max-width: 1000px;
+    }
+    
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .page-title {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .back-link {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .back-link:hover {
+      color: #764ba2;
+      transform: translateX(-5px);
+    }
+    
+    .auth-form {
+      background: white;
+      border: none;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      height: 100%;
+      transition: all 0.3s ease;
+    }
+    
+    .auth-form:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .form-title {
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 25px;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+    
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+    
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .btn-submit {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 25px;
+      padding: 12px 30px;
+      color: white;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+      color: white;
+    }
+    
+    .message {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-weight: 500;
+      text-align: center;
+    }
+    
+    .message.ok {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .message.err {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container fade-in">
+    <div class="page-header">
+      <h1 class="page-title">
+        <i class="fas fa-user-lock me-3"></i>
+        Autenticación
+      </h1>
+      <a href="../index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        Volver al menú principal
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <form id="formRegister" class="auth-form">
+          <h2 class="form-title">
+            <i class="fas fa-user-plus me-2"></i>
+            Registro
+          </h2>
+          <div class="mb-3">
+            <input name="username" class="form-control" placeholder="Nombre de usuario" required/>
+          </div>
+          <div class="mb-3">
+            <input name="email" type="email" class="form-control" placeholder="Correo electrónico" required/>
+          </div>
+          <div class="mb-3">
+            <input name="password" type="password" class="form-control" placeholder="Contraseña" required/>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-user-plus me-2"></i>
+            Registrarme
+          </button>
+          <div id="regMsg"></div>
+        </form>
+      </div>
+
+      <div class="col-lg-6">
+        <form id="formLogin" class="auth-form">
+          <h2 class="form-title">
+            <i class="fas fa-sign-in-alt me-2"></i>
+            Iniciar Sesión
+          </h2>
+          <div class="mb-3">
+            <input name="email" type="email" class="form-control" placeholder="Correo electrónico" required/>
+          </div>
+          <div class="mb-3">
+            <input name="password" type="password" class="form-control" placeholder="Contraseña" required/>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-sign-in-alt me-2"></i>
+            Entrar
+          </button>
+          <div id="logMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/jwt.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
